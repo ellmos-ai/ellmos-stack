@@ -101,7 +101,10 @@ class TestPEP621AndSBOM(unittest.TestCase):
         self.assertIn('license-files = ["LICENSE", "THIRD_PARTY_LICENSES.md"]', content)
         self.assertIn('"Programming Language :: Python :: 3.10"', content)
         self.assertIn('"Programming Language :: Python :: 3.13"', content)
-        self.assertIn('"License :: OSI Approved :: MIT License"', content)
+        self.assertIn('license = "MIT"', content)
+        self.assertIn('requires = ["setuptools>=77.0.3", "wheel"]', content)
+        self.assertIn('include = ["services"]', content)
+        self.assertIn("namespaces = true", content)
 
         required_urls = [
             "Homepage",
